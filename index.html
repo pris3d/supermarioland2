@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Super Nintendo NFC - Pris3D</title>
+  <title>Game Boy NFC - Pris3D</title>
   <style>
     * {
       box-sizing: border-box;
@@ -23,13 +23,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
-    /* Pantalla de inicio con tu logo Pris3D en blanco puro */
+    /* Pantalla de inicio con estética clásica de Game Boy y tu logo Pris3D */
     #start-screen {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100dvh;
-      background: radial-gradient(circle, #c8c6cc 0%, #8e8b99 100%);
+      background-color: #c4c1b8;
       color: #2b2936;
       display: flex;
       flex-direction: column;
@@ -38,32 +38,33 @@
       z-index: 9999;
       padding: 20px;
       text-align: center;
-      border: 8px solid #6b6878;
+      border: 8px solid #8c8980;
     }
 
-    .snes-box {
-      background-color: #4f43ae;
-      border: 4px solid #332a78;
-      border-radius: 14px;
+    .gb-box {
+      background-color: #8b956d; /* Verde pantalla Game Boy */
+      border: 6px solid #595d6e;
+      border-radius: 12px 12px 32px 12px;
       padding: 20px 24px;
       margin-bottom: 24px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.35), 0 8px 18px rgba(0, 0, 0, 0.25);
       max-width: 340px;
       width: 100%;
     }
 
-    .snes-box h1 {
-      font-size: 22px;
-      color: #ffffff;
+    .gb-box h1 {
+      font-size: 24px;
+      color: #1f2611;
       letter-spacing: 1.5px;
       margin-bottom: 6px;
       font-weight: 900;
     }
 
-    .snes-box p {
-      font-size: 13px;
-      color: #d8d4f2;
-      font-weight: bold;
+    .gb-box p {
+      font-size: 11px;
+      color: #2c3519;
+      font-weight: 800;
+      letter-spacing: 0.6px;
     }
 
     #btn-start {
@@ -106,17 +107,17 @@
     }
 
     .tap-badge {
-      background-color: #f4f4f6;
-      color: #4a4854;
+      background-color: #8b1d41; /* Magenta clásico de Game Boy */
+      color: #ffffff;
       font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.6px;
       padding: 8px 20px;
       border-radius: 50px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
     }
 
-    /* Estructura dividida: pantalla arriba, carcasa SNES abajo */
+    /* Estructura dividida: pantalla arriba, carcasa Game Boy abajo */
     #console-layout {
       display: none;
       flex-direction: column;
@@ -141,83 +142,18 @@
       height: 100%;
     }
 
-    /* Carcasa gris del control SNES */
-    #snes-controller {
+    /* Carcasa gris cálido clásica de Game Boy */
+    #gb-controller {
       width: 100%;
       height: 52%;
-      background: linear-gradient(180deg, #cfd1d6 0%, #b5b8bf 100%);
-      border-top: 4px solid #8a8d96;
+      background: linear-gradient(180deg, #cfccc3 0%, #b5b2a8 100%);
+      border-top: 4px solid #8c8980;
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 12px 14px calc(env(safe-area-inset-bottom, 10px) + 12px);
+      padding: 18px 16px calc(env(safe-area-inset-bottom, 12px) + 18px);
       z-index: 20;
-    }
-
-    .shoulder-row {
-      display: flex;
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    .btn-lr {
-      width: 84px;
-      height: 36px;
-      background: linear-gradient(180deg, #e5e7eb 0%, #b8bcc4 100%);
-      border: 2px solid #6e727a;
-      border-radius: 8px;
-      font-weight: 900;
-      font-size: 14px;
-      color: #3a3d42;
-      box-shadow: 0 4px 0 #7b7f87;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .btn-lr.active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #7b7f87;
-      filter: brightness(0.9);
-    }
-
-    .center-controls {
-      display: flex;
-      justify-content: center;
-      gap: 28px;
-      margin-top: -6px;
-    }
-
-    .meta-btn-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .meta-label {
-      font-size: 11px;
-      font-weight: 900;
-      font-style: italic;
-      color: #2f3238;
-      letter-spacing: 0.6px;
-    }
-
-    .btn-meta {
-      width: 48px;
-      height: 20px;
-      background: #484a50;
-      border: 2px solid #2b2d30;
-      border-radius: 10px;
-      transform: rotate(-28deg);
-      box-shadow: 0 3px 0 #1f2023;
-    }
-
-    .btn-meta.active {
-      transform: rotate(-28deg) translateY(2px);
-      box-shadow: 0 1px 0 #1f2023;
-      background: #2f3136;
     }
 
     .main-controls {
@@ -225,17 +161,17 @@
       justify-content: space-between;
       align-items: center;
       width: 100%;
-      padding: 0 4px;
+      padding: 0 6px;
       margin-top: auto;
       margin-bottom: auto;
     }
 
-    /* Palanca / Joystick estilo Neo Geo en lugar de la cruceta */
+    /* Palanca / Joystick estilo Neo Geo adaptada a tonos Game Boy */
     #joystick-base {
       width: 148px;
       height: 148px;
-      background: radial-gradient(circle, rgba(130, 20, 20, 0.35) 0%, rgba(95, 15, 15, 0.55) 100%);
-      border: 3px solid rgba(110, 20, 20, 0.45);
+      background: radial-gradient(circle, rgba(60, 62, 68, 0.35) 0%, rgba(40, 42, 46, 0.55) 100%);
+      border: 3px solid rgba(50, 52, 56, 0.45);
       border-radius: 50%;
       position: relative;
       display: flex;
@@ -256,48 +192,86 @@
       transition: transform 0.05s ease-out;
     }
 
-    /* Botones X, A, B, Y de 4 colores */
-    .abxy-container {
+    /* Botones A y B en diagonal clásicos de Game Boy */
+    .ab-container {
       width: 152px;
-      height: 152px;
-      background: #9fa3ac;
-      border-radius: 50%;
+      height: 120px;
+      background: rgba(130, 126, 118, 0.35);
+      border-radius: 60px;
       position: relative;
-      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+      transform: rotate(-22deg);
+      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.18);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 10px;
     }
 
     .btn-action {
-      position: absolute;
-      width: 48px;
-      height: 48px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      border: 2px solid rgba(0, 0, 0, 0.35);
+      background: linear-gradient(145deg, #a82450, #751535);
+      border: 2px solid #4d0c22;
       font-weight: 900;
-      font-size: 15px;
-      color: rgba(255, 255, 255, 0.95);
+      font-size: 18px;
+      color: #f4f1ea;
       display: flex;
       justify-content: center;
       align-items: center;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+      box-shadow: 0 5px 0 #420b1d;
+    }
+
+    .btn-action span {
+      transform: rotate(22deg); /* Endereza la letra */
     }
 
     .btn-action.active {
-      filter: brightness(0.82);
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #420b1d;
+      filter: brightness(0.88);
     }
 
-    #btn-x { top: 8px; left: 50%; transform: translateX(-50%); background: #2659b5; }
-    #btn-x.active { transform: translateX(-50%) translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+    /* Botones SELECT y START abajo al centro */
+    .center-controls {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 6px;
+    }
 
-    #btn-b { bottom: 8px; left: 50%; transform: translateX(-50%); background: #e0b319; color: #3d3104; }
-    #btn-b.active { transform: translateX(-50%) translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+    .meta-btn-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
 
-    #btn-y { left: 8px; top: 50%; transform: translateY(-50%); background: #248a47; }
-    #btn-y.active { transform: translateY(-50%) translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+    .btn-meta {
+      width: 52px;
+      height: 18px;
+      background: #6f6e6a;
+      border: 2px solid #474642;
+      border-radius: 10px;
+      transform: rotate(-24deg);
+      box-shadow: 0 3px 0 #333230;
+    }
 
-    #btn-a { right: 8px; top: 50%; transform: translateY(-50%); background: #c92828; }
-    #btn-a.active { transform: translateY(-50%) translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+    .btn-meta.active {
+      transform: rotate(-24deg) translateY(2px);
+      box-shadow: 0 1px 0 #333230;
+      background: #4e4d49;
+    }
 
-    /* Oculta la capa visual de los botones nativos de EmulatorJS para que no se encimen */
+    .meta-label {
+      font-size: 11px;
+      font-weight: 900;
+      color: #2f3238;
+      letter-spacing: 0.8px;
+      margin-top: 2px;
+    }
+
+    /* Oculta la capa visual de los botones nativos de EmulatorJS */
     .ejs_virtualGamepad_parent {
       opacity: 0 !important;
       pointer-events: none !important;
@@ -308,9 +282,9 @@
 
   <!-- Pantalla de inicio -->
   <div id="start-screen">
-    <div class="snes-box">
-      <h1>SUPER NINTENDO</h1>
-      <p>ENTERTAINMENT SYSTEM • NFC</p>
+    <div class="gb-box">
+      <h1>GAME BOY</h1>
+      <p>DOT MATRIX WITH STEREO SOUND • NFC</p>
     </div>
 
     <button id="btn-start" type="button">
@@ -320,40 +294,34 @@
     </button>
   </div>
 
-  <!-- Consola dividida: Juego arriba + Control SNES abajo -->
+  <!-- Consola dividida: Juego arriba + Control Game Boy abajo -->
   <div id="console-layout">
     <div id="game-wrapper">
       <div id="game"></div>
     </div>
 
-    <div id="snes-controller">
-      <div class="shoulder-row">
-        <div class="btn-lr" data-btn="10">L</div>
-        <div class="btn-lr" data-btn="11">R</div>
-      </div>
-
-      <div class="center-controls">
-        <div class="meta-btn-wrap">
-          <span class="meta-label">SELECT</span>
-          <div class="btn-meta" data-btn="2"></div>
-        </div>
-        <div class="meta-btn-wrap">
-          <span class="meta-label">START</span>
-          <div class="btn-meta" data-btn="3"></div>
-        </div>
-      </div>
-
+    <div id="gb-controller">
       <div class="main-controls">
         <!-- Palanca analógica táctil -->
         <div id="joystick-base">
           <div id="joystick-stick"></div>
         </div>
 
-        <div class="abxy-container">
-          <div id="btn-x" class="btn-action" data-btn="9">X</div>
-          <div id="btn-y" class="btn-action" data-btn="1">Y</div>
-          <div id="btn-a" class="btn-action" data-btn="8">A</div>
-          <div id="btn-b" class="btn-action" data-btn="0">B</div>
+        <!-- Botones B y A en diagonal -->
+        <div class="ab-container">
+          <div id="btn-b" class="btn-action" data-btn="0"><span>B</span></div>
+          <div id="btn-a" class="btn-action" data-btn="8"><span>A</span></div>
+        </div>
+      </div>
+
+      <div class="center-controls">
+        <div class="meta-btn-wrap">
+          <div class="btn-meta" data-btn="2"></div>
+          <span class="meta-label">SELECT</span>
+        </div>
+        <div class="meta-btn-wrap">
+          <div class="btn-meta" data-btn="3"></div>
+          <span class="meta-label">START</span>
         </div>
       </div>
     </div>
@@ -364,8 +332,8 @@
       e.preventDefault();
     });
 
-    // Códigos oficiales RetroArch / EmulatorJS para SNES:
-    // 0: B, 1: Y, 2: SELECT, 3: START, 4: UP, 5: DOWN, 6: LEFT, 7: RIGHT, 8: A, 9: X, 10: L, 11: R
+    // Códigos oficiales RetroArch / EmulatorJS para Game Boy:
+    // 0: B, 2: SELECT, 3: START, 4: UP, 5: DOWN, 6: LEFT, 7: RIGHT, 8: A
     function sendInput(code, pressed) {
       const emu = window.EJS_emulator;
       if (emu && emu.gameManager && typeof emu.gameManager.simulateInput === 'function') {
@@ -460,7 +428,7 @@
       resetJoystick();
     }, { passive: false });
 
-    // Lógica de los botones L, R, SELECT, START y ABXY
+    // Lógica de los botones SELECT, START, B y A
     document.querySelectorAll('[data-btn]').forEach(function (el) {
       const code = parseInt(el.getAttribute('data-btn'), 10);
 
@@ -517,8 +485,8 @@
       } catch (e) {}
 
       window.EJS_player = '#game';
-      window.EJS_core = 'snes';
-      window.EJS_gameUrl = 'Congo.sfc'; // Cambia esto por el nombre exacto de tu ROM
+      window.EJS_core = 'gb';
+      window.EJS_gameUrl = 'Supermarioland2.gb'; // Cambia por el nombre exacto de tu ROM (.gb o .gbc)
       window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
       window.EJS_startOnLoaded = true;
       window.EJS_language = 'es-ES';
